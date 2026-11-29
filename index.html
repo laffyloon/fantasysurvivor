@@ -440,7 +440,10 @@ function model(st, lg, tb, cp){
   const torch = events.filter(ev => /torch lit/i.test(ev.label)).sort((a,b) => a.ep - b.ep);
   castaways.forEach(c => {
     const key = nameKey(c.name);
-    const hit = torch.find(ev => !ev.names.some(n => nameKey(n) === key));
+    // out = listed fewer times than the most-listed player in that torch cell: missing in a normal episode,
+    // or listed once when survivors are listed twice (two tribals in one episode)
+    const listed = (ev, k) => ev.names.filter(n => nameKey(n) === k).length;
+    const hit = torch.find(ev => listed(ev, key) < Math.max(...ev.names.map(n => listed(ev, nameKey(n)))));
     c.out = hit ? hit.ep : 0;
     // quitters get their own label: out in the same episode they're listed under "Voluntarily quits the game"
     c.quit = !!hit && events.some(ev => ev.ep === hit.ep && /quits the game/i.test(ev.label) && ev.names.some(n => nameKey(n) === key));
