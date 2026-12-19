@@ -47,6 +47,22 @@ h1{font:800 26px/1.05 "Roboto Condensed",Roboto,sans-serif;letter-spacing:.3px;m
 .pot .p2{background:linear-gradient(160deg,#e3e8eb,#a8b2b8)}
 .pot .p3{background:linear-gradient(160deg,#dca47a,#b87333)}
 .pot b{display:block;font:700 17px "Roboto Condensed",Roboto,sans-serif}
+/* season over: the pot turns into a podium of the top three tribes (2nd, 1st, 3rd left to right) */
+.podrow{display:flex;gap:8px;align-items:flex-end;margin-top:16px;max-width:600px}
+.podrow .p-total{flex:none;border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.2;background:#afe313;color:#243000;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.podrow .p-total b{display:block;font:800 24px "Roboto Condensed",Roboto,sans-serif}
+.pod{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:6px;align-items:end}
+.pod-col{display:flex;flex-direction:column;min-width:0}
+.pod-who{background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 70%,#000) 0%,color-mix(in srgb,var(--tc) 30%,rgba(0,0,0,.45)) 100%);border-radius:10px 10px 0 0;border-top:4px solid color-mix(in srgb,var(--tc) 75%,#fff);padding:8px 8px 7px;text-align:center;min-width:0}
+.pod-who i{font-style:normal;font-size:20px;line-height:1;display:block}
+.pod-who b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font:700 13px/1.2 "Roboto Condensed",Roboto,sans-serif;color:#fff;overflow-wrap:anywhere}
+.pod-who span{display:block;font-size:11.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod-who em{display:block;margin-top:5px;font:800 20px/1 "Roboto Condensed",Roboto,sans-serif;font-style:normal}
+.pod-step{display:grid;place-items:center;border-radius:0 0 10px 10px;color:#2a2410;font:800 22px "Roboto Condensed",Roboto,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pod .r1 .pod-step{height:54px;background:linear-gradient(160deg,#f3d36b,#d4a017)}
+.pod .r2 .pod-step{height:38px;background:linear-gradient(160deg,#e3e8eb,#a8b2b8)}
+.pod .r3 .pod-step{height:26px;background:linear-gradient(160deg,#dca47a,#b87333)}
+.pod .r1 .pod-who em{font-size:24px;color:#ffd75e}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav.tabs button{background:none;border:0;padding:13px 6px 11px;font:700 13px "Roboto Condensed",Roboto,sans-serif;letter-spacing:.2px;text-transform:uppercase;color:var(--ink-3);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
@@ -171,6 +187,14 @@ h2{font:800 15px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;l
 .ev .val{font:800 15px "Roboto Condensed",Roboto,sans-serif;min-width:34px}
 .names{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .names span{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+/* finale: the winner up top, then the end-of-season bonuses */
+.fin-hero{padding:16px 14px 14px;text-align:center;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 26%,var(--surface)),var(--surface));border-bottom:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0}
+.fin-hero .cup{font-size:38px;line-height:1}
+.fin-hero small{display:block;margin-top:4px;font:700 11.5px Roboto,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3)}
+.fin-hero b{display:block;font:800 28px/1.1 "Roboto Condensed",Roboto,sans-serif}
+.fin-hero span{display:block;margin-top:3px;font-size:13.5px;color:var(--ink-2)}
+.ev.bonus .head b{color:var(--ink)}
+.ev-sec{padding:9px 14px 2px;border-top:1px solid var(--line);font:800 11.5px "Roboto Condensed",Roboto,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3)}
 .state{padding:40px 16px;text-align:center;color:var(--ink-3)}
 .stats{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:640px){.stats{grid-template-columns:1fr 1fr}.stat.wide{grid-column:1/-1}}
@@ -196,7 +220,7 @@ h2{font:800 15px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;l
 .jgrid b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jgrid span{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
 .jgrid li.left{opacity:.6}
-/* season over: the final three (Castaways) and the top three tribes (Standings) */
+/* season over: the final three (Castaways) */
 .fcard{--pc:var(--gold);margin-top:4px}
 .fwin{display:flex;align-items:center;gap:12px;margin:8px 0 10px}
 .fwin .cup{font-size:34px;line-height:1}
@@ -205,13 +229,6 @@ h2{font:800 15px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;l
 .fwin .perfect{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--ink);font:700 11.5px Roboto,sans-serif;letter-spacing:.3px;text-transform:uppercase}
 .frun{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--line);padding-top:8px}
 .frun div{min-width:0}.frun b{display:block;font-size:15px}.frun span{display:block;font-size:12px;color:var(--ink-3)}
-.podium{padding:12px 14px;margin-bottom:10px;border-top:4px solid var(--gold)}
-.podium h3{margin:0 0 8px;font:800 12px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-2)}
-.podium ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.podium li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;cursor:pointer}
-.podium .who{min-width:0}.podium .who b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.podium .who span{font-size:13px;color:var(--ink-2)}
-.podium .amt{text-align:right;font:800 18px "Roboto Condensed",Roboto,sans-serif}.podium .amt small{display:block;font:500 11.5px Roboto,sans-serif;color:var(--ink-3)}
 .h2sub{font:600 12px Roboto,sans-serif;letter-spacing:.3px;color:var(--ink-3);margin-left:6px;text-transform:none}
 .pillars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (min-width:640px){.pillars{grid-template-columns:repeat(4,1fr)}}
@@ -693,16 +710,7 @@ function vStandings(){
   return `<button class="findmine" data-go="tribe"><span>See your tribe</span><small>Your players, points and history</small><b>›</b></button>
     <input class="search" id="q" placeholder="Find a tribe, leader or castaway" value="${esc(raw)}" aria-label="Search tribes and castaways">
     ${hasSS || hasAdded ? `<div class="keyline">${hasSS ? '<span><i class="ss">★</i> Sole Survivor pick (points include their SS bonus)</span>' : ""}${hasAdded ? '<span class="rp added"><span>Added at merge</span></span>' : ""}</div>` : ""}
-    ${podium(sorted)}<div class="card"><ul class="st-list">${items || '<li class="state">No matches</li>'}</ul></div>`;
-}
-// season over: the top three tribes and their leaders, with what each place pays
-function podium(sorted){
-  if (!seasonDone() || !D.latest) return "";
-  const top = sorted.filter(t => t.rank <= 3), pay = [D.pot.p1, D.pot.p2, D.pot.p3];
-  return `<div class="card podium"><h3>Final standings</h3><ol>${top.map(t => `<li data-leader="${esc(t.leader)}">
-    <span class="medal m${t.rank}">${t.rank}</span>
-    <div class="who"><b>${esc(t.tribe)}</b><span>${esc(t.leader)}</span></div>
-    <div class="amt">${t.total}${pay[t.rank - 1] ? `<small>wins ${esc(pay[t.rank - 1])}</small>` : ""}</div></li>`).join("")}</ol></div>`;
+    <div class="card"><ul class="st-list">${items || '<li class="state">No matches</li>'}</ul></div>`;
 }
 
 function vTribe(){
@@ -952,7 +960,7 @@ function vCastaways(){
       <div class="fwin"><span class="cup" aria-hidden="true">🏆</span><div><b>${esc(w.name)}</b>
         <span>${fv.length ? `Won ${fv.map(v => v || 0).join("–")}` : "Won the season"} · ${clean ? "no votes against all season" : vsTxt(w.name).toLowerCase()} · ${onTxt(onTribes(w.name))}</span>
         ${clean && unanimous ? '<span class="perfect">Perfect game</span>' : ""}</div></div>
-      <div class="frun">${fin.slice(1).map((n, i) => `<div><b>${esc(n)}</b><span>Final tribal · ${vtxt(i + 1)}</span><span>${vsTxt(n)}</span></div>`).join("")}</div></div>`;
+      <div class="frun">${fin.slice(1).map((n, i) => `<div><b>${esc(n)}</b><span>Final tribal · ${vtxt(i + 1)}</span></div>`).join("")}</div></div>`;
   })() : "";
   return `${finalHtml}${juryHtml}${statsBlock(!!jury.length)}${raceBlock()}<h2>All castaways</h2><div class="card" style="overflow:hidden"><table class="ctable">
     <thead><tr>${th("name","Castaway")}${th("total","Points","num")}<th class="num">On tribes</th></tr></thead>
@@ -964,7 +972,9 @@ function vEpisodes(){
   const eps = [...new Set(D.events.map(e => e.ep))].sort((a,b) => a - b);
   if (!eps.length) return `<div class="card state">No episodes scored yet.</div>`;
   let ep = +store.get("s51.ep"); if (!eps.includes(ep)) ep = eps[eps.length - 1];
-  const chips = eps.map(e => `<button aria-pressed="${e === ep}" data-ep="${e}">Ep ${e}${e === D.merge - 1 ? " · merge" : ""}</button>`).join("");
+  // finale: the last episode once the season is complete and the final three are named
+  const fin = finalists(), finaleEp = seasonDone() && fin.length === 3 ? eps[eps.length - 1] : 0, isFinale = ep === finaleEp;
+  const chips = eps.map(e => `<button aria-pressed="${e === ep}" data-ep="${e}">Ep ${e}${e === D.merge - 1 ? " · merge" : e === finaleEp ? " · finale" : ""}</button>`).join("");
   const tally = names => { const m = new Map(); names.forEach(n => m.set(n, (m.get(n) || 0) + 1)); return [...m]; };
   const outLine = (list, icon, title) => list.length ? `<div class="ev"><div class="head"><span class="val">${icon}</span><b>${title}</b></div>
       <div class="names">${list.map(c => `<span class="out-name">${esc(c.name)}</span>`).join("")}</div></div>` : "";
@@ -979,17 +989,34 @@ function vEpisodes(){
   const ssEv = ssPicks.length ? `<div class="ev"><div class="head"><span class="val"><i class="ss">★</i></span><b>Sole Survivor bonus <small class="note">(extra, for tribes with them as Sole Survivor)</small></b></div>
       <div class="names">${ssPicks.sort((a, b) => b.v - a.v || a.c.name.localeCompare(b.c.name)).map(x => `<span>${esc(x.c.name)} <b>${signed(x.v)}</b> · ${x.k} tribe${x.k === 1 ? "" : "s"}</span>`).join("")}</div></div>` : "";
   // top scorers: their own points, and right under it what a tribe with them as Sole Survivor got that episode
-  const ssWith = x => { const y = ssPicks.find(z => z.c.name === x.n); return y ? ssBit(y.v) : ""; };
+  const ssWith = x => { const y = ssPicks.find(z => z.c.name === x.n);
+    const v = (y ? y.v : 0) + (isFinale && ssk(x.n) ? ssValue() * awards.filter(a => a.who.includes(x.n)).length : 0);
+    return v ? ssBit(v) : ""; };
   // "keeps torch lit" is the default every-week line, so it goes last
   const torchLast = e => /torch lit/i.test(e.label) ? 1 : 0;
-  const evs = outEv + mergeEv + ssEv + D.events.filter(e => e.ep === ep).sort((a, b) => torchLast(a) - torchLast(b)).map(e => `<div class="ev">
+  // end-of-season bonuses (amounts from the sheet's settings); +1 SSB each for tribes with that player as Sole Survivor
+  const bv = k => num(D.settings[k]) || 0;
+  const maxCats = Math.max(0, ...D.castaways.map(c => c.catsHit || 0));
+  const awards = isFinale ? [
+    { icon: "🏆", label: "Sole Survivor", v: bv("Bonus: winner"), who: [fin[0]] },
+    { icon: "🔥", label: "Made final tribal", v: bv("Bonus: makes FTC"), who: fin.slice(1) },
+    { icon: "🎯", label: `Most categories hit <small class="note">(${maxCats} categories)</small>`, v: bv("Bonus: most categories"), who: maxCats ? D.castaways.filter(c => c.catsHit === maxCats).map(c => c.name) : [] }
+  ].filter(a => a.v && a.who.length) : [];
+  const ssk = n => D.tribes.filter(t => isSSNow(t, n)).length;
+  const awardEv = awards.length ? `<div class="ev-sec">End-of-season bonuses</div>` + awards.map(a => `<div class="ev bonus"><div class="head"><span class="val pos">${signed(a.v)}</span><b>${a.icon} ${a.label}</b></div>
+      <div class="names">${a.who.map(n => `<span>${esc(n)}${ssk(n) ? ` <small class="ssx"><b class="ssn">+${ssValue()}</b> SSB · ${ssk(n)} tribe${ssk(n) === 1 ? "" : "s"}</small>` : ""}</span>`).join("")}</div></div>`).join("") + `<div class="ev-sec">The episode</div>` : "";
+  const fv = finalVotes();
+  const hero = isFinale ? `<div class="fin-hero"><div class="cup" aria-hidden="true">🏆</div><small>Sole Survivor</small><b>${esc(fin[0])}</b>
+      <span>${fv.length ? `Won ${fv.map(v => v || 0).join("–")} over ` : "Beat "}${esc(fin[1])} and ${esc(fin[2])} at final tribal</span></div>` : "";
+  const evs = hero + awardEv + outEv + mergeEv + ssEv + D.events.filter(e => e.ep === ep).sort((a, b) => torchLast(a) - torchLast(b)).map(e => `<div class="ev">
       <div class="head"><span class="val ${e.pts < 0 ? "negv" : "pos"}">${signed(e.pts)}</span><b>${esc(e.label)}${noteFor(e.label) ? ` <small class="note">${esc(noteFor(e.label))}</small>` : ""}</b></div>
       <div class="names">${tally(e.names).map(([n, k]) => `<span>${esc(n)}${k > 1 ? ` <b>×${k}</b>` : ""}</span>`).join("")}</div></div>`).join("");
-  const top = [...D.castaways].map(c => ({ n: c.name, p: c.epx[ep] || 0 })).filter(x => x.p !== 0).sort((a,b) => b.p - a.p).slice(0, 5);
+  const awardPts = n => awards.reduce((s, a) => s + (a.who.includes(n) ? a.v : 0), 0);
+  const top = [...D.castaways].map(c => ({ n: c.name, p: (c.epx[ep] || 0) + (isFinale ? awardPts(c.name) : 0) })).filter(x => x.p !== 0).sort((a,b) => b.p - a.p).slice(0, 5);
   return `<div class="epchips">${chips}</div>
     <div class="grid2">
       <div><h2 style="margin-top:0">What happened</h2><div class="card">${evs}</div></div>
-      <div><h2 style="margin-top:0">Top scorers</h2><div class="card"><ul class="players">${top.map(x =>
+      <div><h2 style="margin-top:0">Top scorers${isFinale && awards.length ? ' <small class="h2sub">incl. end-of-season bonuses</small>' : ""}</h2><div class="card"><ul class="players">${top.map(x =>
         `<li class="player"><div class="top">${avatar(x.n)}<div class="who"><b>${esc(x.n)}</b></div><div class="pts ${x.p < 0 ? "negv" : ""}">${signed(x.p)}${ssWith(x)}</div></div></li>`).join("")}</ul></div></div>
     </div>`;
 }
@@ -1008,6 +1035,15 @@ function header(){
   const through = D.latest ? `Scores through Episode ${D.latest}` : "Season starts soon";
   $("#sub").textContent = through + (D.merge < 99 ? ` · merged at Ep ${D.merge - 1}` : "");
   const p = D.pot;
+  const top = seasonDone() && D.latest ? [...D.tribes].sort((a, b) => b.total - a.total).filter(t => t.rank <= 3).slice(0, 3) : [];
+  if (top.length === 3){
+    const pay = [p.p1, p.p2, p.p3], medal = ["🥇", "🥈", "🥉"];
+    const col = t => `<div class="pod-col r${t.rank}" style="--tc:${t.color}"><div class="pod-who"><i aria-hidden="true">${medal[t.rank - 1]}</i><b>${esc(t.tribe)}</b><span>${esc(firstName(t.leader))}</span><span>${t.total} pts</span>${pay[t.rank - 1] ? `<em>${esc(pay[t.rank - 1])}</em>` : ""}</div><div class="pod-step">${t.rank}</div></div>`;
+    $("#pot").className = "";
+    $("#pot").innerHTML = `<div class="podrow">${p.total ? `<div class="p-total">Pot<b>${esc(p.total)}</b></div>` : ""}<div class="pod" aria-label="Final standings">${[top[1], top[0], top[2]].map(col).join("")}</div></div>`;
+    return;
+  }
+  $("#pot").className = "pot";
   $("#pot").innerHTML = p.total ? `<div class="p-total">Pot<b>${esc(p.total)}</b></div><div class="p1">🥇 1st<b>${esc(p.p1)}</b></div><div class="p2">🥈 2nd<b>${esc(p.p2)}</b></div><div class="p3">🥉 3rd<b>${esc(p.p3)}</b></div>` : "";
 }
 
@@ -1041,7 +1077,7 @@ document.addEventListener("click", e => {
   let x;
   if ((x = el("[data-go]"))) return go(x.dataset.go);
   if ((x = el("nav.tabs button"))) return go(x.dataset.view);
-  if ((x = el(".holders li, .st-item, .podium li"))) return openTribe(x.dataset.leader);
+  if ((x = el(".holders li, .st-item"))) return openTribe(x.dataset.leader);
   if ((x = el(".race-row")) && !el(".race-detail")) return toggleIn("s51.raceopen", x.dataset.race);
   if ((x = el(".rk-more"))) return toggleIn("s51.rkopen", x.dataset.rk);
   if ((x = el("th[data-sort]"))){ store.set("s51.csort", x.dataset.sort); return render(); }
