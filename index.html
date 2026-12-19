@@ -911,7 +911,7 @@ function raceBlock(){
         ${missing.length ? `<h4>Still missing</h4><div class="cats">${missing.map(l => `<span class="cat missing" style="border-left:3px solid ${pillarColor(l)}">${esc(l)}</span>`).join("")}</div>` : ""}
         ${negs.length ? `<h4>Penalties (don't count here)</h4><div class="cats">${negs.map(l => { const k = hitsOf(c, l); return `<span class="cat neg">${esc(l)} <b>${signed(D.pointsFor[l] * k)}</b>${k > 1 ? ` <small>(×${k})</small>` : ""}</span>`; }).join("")}</div>` : ""}
       </div>` : "";
-    const lead = top && got.length === top ? `<div class="race-lead">${leaders > 1 ? "Tied for the lead" : "Leading"} · +5 if it holds</div>` : "";
+    const lead = top && got.length === top && !seasonDone() ? `<div class="race-lead">${leaders > 1 ? "Tied for the lead" : "Leading"} · +5 if it holds</div>` : "";
     return `<li class="race-row ${c.out ? "out" : ""}" data-race="${esc(c.name)}" aria-expanded="${isOpen}">
       <span class="nm ${c.out ? "out-name" : ""}">${esc(c.name)}</span>
       <div class="race-bar" role="img" aria-label="${got.length} of ${N} categories">${cells}</div>
