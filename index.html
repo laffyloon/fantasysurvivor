@@ -952,7 +952,7 @@ function vCastaways(){
       <div class="fwin"><span class="cup" aria-hidden="true">🏆</span><div><b>${esc(w.name)}</b>
         <span>${fv.length ? `Won ${fv.map(v => v || 0).join("–")}` : "Won the season"} · ${clean ? "no votes against all season" : vsTxt(w.name).toLowerCase()} · ${onTxt(onTribes(w.name))}</span>
         ${clean && unanimous ? '<span class="perfect">Perfect game</span>' : ""}</div></div>
-      <div class="frun">${fin.slice(1).map((n, i) => `<div><b>${esc(n)}</b><span>Final tribal · ${vtxt(i + 1)}</span><span>${vsTxt(n)}</span></div>`).join("")}</div></div>`;
+      <div class="frun">${fin.slice(1).map((n, i) => `<div><b>${esc(n)}</b><span>Final tribal · ${vtxt(i + 1)}</span></div>`).join("")}</div></div>`;
   })() : "";
   return `${finalHtml}${juryHtml}${statsBlock(!!jury.length)}${raceBlock()}<h2>All castaways</h2><div class="card" style="overflow:hidden"><table class="ctable">
     <thead><tr>${th("name","Castaway")}${th("total","Points","num")}<th class="num">On tribes</th></tr></thead>
