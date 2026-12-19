@@ -52,14 +52,18 @@ h1{font:800 26px/1.05 "Roboto Condensed",Roboto,sans-serif;letter-spacing:.3px;m
 .podrow .p-total{flex:none;border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.2;background:#afe313;color:#243000;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .podrow .p-total b{display:block;font:800 24px "Roboto Condensed",Roboto,sans-serif}
 .hof{margin:18px 0 4px}
-.hof h3{margin:0 0 8px;text-align:center;font:800 17px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.3px;color:#e0a400}
-@media (prefers-color-scheme: light){.hof h3{color:#b07d00}}
-.hof table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;text-align:center;box-shadow:var(--shadow)}
-.hof th,.hof td{border:1.5px solid #3a3a3a;padding:5px 6px;line-height:1.25;overflow-wrap:anywhere}
-.hof th{background:#5b85d1;color:#1d2a44;font:800 14px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.3px}
-.hof td{color:rgba(0,0,0,.72)}
-.hof th:first-child,.hof td:first-child{width:19%}
-.hof tr.next td{background:#000;color:#fff}
+.hof h3{margin:0 0 8px;text-align:center;font:800 15px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.4px;color:#b07d00}
+@media (prefers-color-scheme: dark){.hof h3{color:#e0a400}}
+.hof .card{overflow:hidden}
+.hof table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;text-align:center}
+.hof th,.hof td{padding:8px 8px;line-height:1.25;overflow-wrap:anywhere;border-left:1px solid rgba(255,255,255,.35)}
+.hof th:first-child,.hof td:first-child{width:19%;border-left:0}
+.hof tbody tr{border-top:1px solid rgba(255,255,255,.35)}
+.hof th{background:#5b85d1;color:#fff;font:700 12px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.hof td{color:rgba(0,0,0,.78);font-weight:500}
+.hof td:first-child{font:800 15px "Roboto Condensed",Roboto,sans-serif}
+.hof tr.next td{background:#1c1c1c;color:#fff;font-style:italic;font-weight:400}
+.hof tr.next td:first-child{font-style:normal}
 .pod{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:6px;align-items:end}
 .pod-col{display:flex;flex-direction:column;min-width:0}
 .pod-who{background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 70%,#000) 0%,color-mix(in srgb,var(--tc) 30%,rgba(0,0,0,.45)) 100%);border-radius:10px 10px 0 0;border-top:4px solid color-mix(in srgb,var(--tc) 75%,#fff);padding:8px 8px 7px;text-align:center;min-width:0}
@@ -730,10 +734,10 @@ const HALL = [[46, "Katie Hynes", "Yabaki Ni Drekoni", "#6b4fa0"], [47, "Jordan 
   [49, "Frankie Carrera", "Warrior Princesses", "#e2588b"], [50, "Evan Steadman", "Song of Kyle’s Achilles", "#c97fa5"], [51, "Antonio Gonzalez", "Please don’t be last place…again", "#999999"]];
 function hallOfFame(){
   const next = HALL[HALL.length - 1][0] + 1;
-  return `<div class="hof"><h3>🥇 Legendary Leader Hall of Fame 🥇</h3><table>
+  return `<div class="hof"><h3>🥇 Legendary Leader Hall of Fame 🥇</h3><div class="card"><table>
     <thead><tr><th>Season</th><th>Leader</th><th>Tribe</th></tr></thead>
     <tbody>${HALL.map(([s, l, t, c]) => `<tr style="background:${c}"><td>${s}</td><td>${esc(l)}</td><td title="${esc(t)}">${esc(t)}</td></tr>`).join("")}
-    <tr class="next"><td>${next}</td><td>This could</td><td>be you!</td></tr></tbody></table></div>`;
+    <tr class="next"><td>${next}</td><td>This could</td><td>be you!</td></tr></tbody></table></div></div>`;
 }
 
 function vTribe(){
