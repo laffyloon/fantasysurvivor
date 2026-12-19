@@ -187,6 +187,14 @@ h2{font:800 15px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;l
 .ev .val{font:800 15px "Roboto Condensed",Roboto,sans-serif;min-width:34px}
 .names{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .names span{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+/* finale: the winner up top, then the end-of-season bonuses */
+.fin-hero{padding:16px 14px 14px;text-align:center;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 26%,var(--surface)),var(--surface));border-bottom:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0}
+.fin-hero .cup{font-size:38px;line-height:1}
+.fin-hero small{display:block;margin-top:4px;font:700 11.5px Roboto,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3)}
+.fin-hero b{display:block;font:800 28px/1.1 "Roboto Condensed",Roboto,sans-serif}
+.fin-hero span{display:block;margin-top:3px;font-size:13.5px;color:var(--ink-2)}
+.ev.bonus .head b{color:var(--ink)}
+.ev-sec{padding:9px 14px 2px;border-top:1px solid var(--line);font:800 11.5px "Roboto Condensed",Roboto,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3)}
 .state{padding:40px 16px;text-align:center;color:var(--ink-3)}
 .stats{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:640px){.stats{grid-template-columns:1fr 1fr}.stat.wide{grid-column:1/-1}}
@@ -964,7 +972,9 @@ function vEpisodes(){
   const eps = [...new Set(D.events.map(e => e.ep))].sort((a,b) => a - b);
   if (!eps.length) return `<div class="card state">No episodes scored yet.</div>`;
   let ep = +store.get("s51.ep"); if (!eps.includes(ep)) ep = eps[eps.length - 1];
-  const chips = eps.map(e => `<button aria-pressed="${e === ep}" data-ep="${e}">Ep ${e}${e === D.merge - 1 ? " · merge" : ""}</button>`).join("");
+  // finale: the last episode once the season is complete and the final three are named
+  const fin = finalists(), finaleEp = seasonDone() && fin.length === 3 ? eps[eps.length - 1] : 0, isFinale = ep === finaleEp;
+  const chips = eps.map(e => `<button aria-pressed="${e === ep}" data-ep="${e}">Ep ${e}${e === D.merge - 1 ? " · merge" : e === finaleEp ? " · finale" : ""}</button>`).join("");
   const tally = names => { const m = new Map(); names.forEach(n => m.set(n, (m.get(n) || 0) + 1)); return [...m]; };
   const outLine = (list, icon, title) => list.length ? `<div class="ev"><div class="head"><span class="val">${icon}</span><b>${title}</b></div>
       <div class="names">${list.map(c => `<span class="out-name">${esc(c.name)}</span>`).join("")}</div></div>` : "";
@@ -979,17 +989,34 @@ function vEpisodes(){
   const ssEv = ssPicks.length ? `<div class="ev"><div class="head"><span class="val"><i class="ss">★</i></span><b>Sole Survivor bonus <small class="note">(extra, for tribes with them as Sole Survivor)</small></b></div>
       <div class="names">${ssPicks.sort((a, b) => b.v - a.v || a.c.name.localeCompare(b.c.name)).map(x => `<span>${esc(x.c.name)} <b>${signed(x.v)}</b> · ${x.k} tribe${x.k === 1 ? "" : "s"}</span>`).join("")}</div></div>` : "";
   // top scorers: their own points, and right under it what a tribe with them as Sole Survivor got that episode
-  const ssWith = x => { const y = ssPicks.find(z => z.c.name === x.n); return y ? ssBit(y.v) : ""; };
+  const ssWith = x => { const y = ssPicks.find(z => z.c.name === x.n);
+    const v = (y ? y.v : 0) + (isFinale && ssk(x.n) ? ssValue() * awards.filter(a => a.who.includes(x.n)).length : 0);
+    return v ? ssBit(v) : ""; };
   // "keeps torch lit" is the default every-week line, so it goes last
   const torchLast = e => /torch lit/i.test(e.label) ? 1 : 0;
-  const evs = outEv + mergeEv + ssEv + D.events.filter(e => e.ep === ep).sort((a, b) => torchLast(a) - torchLast(b)).map(e => `<div class="ev">
+  // end-of-season bonuses (amounts from the sheet's settings); +1 SSB each for tribes with that player as Sole Survivor
+  const bv = k => num(D.settings[k]) || 0;
+  const maxCats = Math.max(0, ...D.castaways.map(c => c.catsHit || 0));
+  const awards = isFinale ? [
+    { icon: "🏆", label: "Sole Survivor", v: bv("Bonus: winner"), who: [fin[0]] },
+    { icon: "🔥", label: "Made final tribal", v: bv("Bonus: makes FTC"), who: fin.slice(1) },
+    { icon: "🎯", label: `Most categories hit <small class="note">(${maxCats} categories)</small>`, v: bv("Bonus: most categories"), who: maxCats ? D.castaways.filter(c => c.catsHit === maxCats).map(c => c.name) : [] }
+  ].filter(a => a.v && a.who.length) : [];
+  const ssk = n => D.tribes.filter(t => isSSNow(t, n)).length;
+  const awardEv = awards.length ? `<div class="ev-sec">End-of-season bonuses</div>` + awards.map(a => `<div class="ev bonus"><div class="head"><span class="val pos">${signed(a.v)}</span><b>${a.icon} ${a.label}</b></div>
+      <div class="names">${a.who.map(n => `<span>${esc(n)}${ssk(n) ? ` <small class="ssx"><b class="ssn">+${ssValue()}</b> SSB · ${ssk(n)} tribe${ssk(n) === 1 ? "" : "s"}</small>` : ""}</span>`).join("")}</div></div>`).join("") + `<div class="ev-sec">The episode</div>` : "";
+  const fv = finalVotes();
+  const hero = isFinale ? `<div class="fin-hero"><div class="cup" aria-hidden="true">🏆</div><small>Sole Survivor</small><b>${esc(fin[0])}</b>
+      <span>${fv.length ? `Won ${fv.map(v => v || 0).join("–")} over ` : "Beat "}${esc(fin[1])} and ${esc(fin[2])} at final tribal</span></div>` : "";
+  const evs = hero + awardEv + outEv + mergeEv + ssEv + D.events.filter(e => e.ep === ep).sort((a, b) => torchLast(a) - torchLast(b)).map(e => `<div class="ev">
       <div class="head"><span class="val ${e.pts < 0 ? "negv" : "pos"}">${signed(e.pts)}</span><b>${esc(e.label)}${noteFor(e.label) ? ` <small class="note">${esc(noteFor(e.label))}</small>` : ""}</b></div>
       <div class="names">${tally(e.names).map(([n, k]) => `<span>${esc(n)}${k > 1 ? ` <b>×${k}</b>` : ""}</span>`).join("")}</div></div>`).join("");
-  const top = [...D.castaways].map(c => ({ n: c.name, p: c.epx[ep] || 0 })).filter(x => x.p !== 0).sort((a,b) => b.p - a.p).slice(0, 5);
+  const awardPts = n => awards.reduce((s, a) => s + (a.who.includes(n) ? a.v : 0), 0);
+  const top = [...D.castaways].map(c => ({ n: c.name, p: (c.epx[ep] || 0) + (isFinale ? awardPts(c.name) : 0) })).filter(x => x.p !== 0).sort((a,b) => b.p - a.p).slice(0, 5);
   return `<div class="epchips">${chips}</div>
     <div class="grid2">
       <div><h2 style="margin-top:0">What happened</h2><div class="card">${evs}</div></div>
-      <div><h2 style="margin-top:0">Top scorers</h2><div class="card"><ul class="players">${top.map(x =>
+      <div><h2 style="margin-top:0">Top scorers${isFinale && awards.length ? ' <small class="h2sub">incl. end-of-season bonuses</small>' : ""}</h2><div class="card"><ul class="players">${top.map(x =>
         `<li class="player"><div class="top">${avatar(x.n)}<div class="who"><b>${esc(x.n)}</b></div><div class="pts ${x.p < 0 ? "negv" : ""}">${signed(x.p)}${ssWith(x)}</div></div></li>`).join("")}</ul></div></div>
     </div>`;
 }
