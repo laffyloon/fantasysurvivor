@@ -193,6 +193,9 @@ h2{font:800 15px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;l
 .fin-hero small{display:block;margin-top:4px;font:700 11.5px Roboto,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3)}
 .fin-hero b{display:block;font:800 28px/1.1 "Roboto Condensed",Roboto,sans-serif}
 .fin-hero span{display:block;margin-top:3px;font-size:13.5px;color:var(--ink-2)}
+.fin-hero .perfect{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--gold) 30%,transparent);color:var(--ink);font:700 11.5px Roboto,sans-serif;letter-spacing:.4px;text-transform:uppercase}
+.names button.racego{font:inherit;font-size:13px;padding:3px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);cursor:pointer;color:inherit}
+.names button.racego u{text-decoration-color:var(--ink-3);text-underline-offset:2px}
 .ev.bonus .head b{color:var(--ink)}
 .ev-sec{padding:9px 14px 2px;border-top:1px solid var(--line);font:800 11.5px "Roboto Condensed",Roboto,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3)}
 .state{padding:40px 16px;text-align:center;color:var(--ink-3)}
@@ -272,6 +275,7 @@ h2{font:800 15px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;l
 .race{list-style:none;margin:0;padding:2px 0}
 .race-row{display:grid;grid-template-columns:minmax(70px,104px) 1fr 46px;align-items:center;gap:4px 10px;padding:7px 14px;border-top:1px solid var(--line);cursor:pointer}
 .race-row:first-child{border-top:0}
+.race-row{scroll-margin-top:64px}
 .race-row:hover{background:var(--surface-2)}
 .race-row .nm{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .race-row.out .nm{color:var(--ink-3)}
@@ -886,7 +890,7 @@ function statsBlock(afterJury){
   <div class="stats" style="margin-top:10px">
     ${gems.length ? `<div class="card stat ${merged ? "wide" : ""} ${rkOpen.has("gems") ? "open" : ""}"><h3>💎 Hidden gems</h3><p class="muted">Most points, still in, on 3 or fewer tribes</p>${rankList(gems, "gems")}</div>` : ""}
     <div class="card stat ${merged || gems.length ? "" : "wide"} ${rkOpen.has("picked") ? "open" : ""}"><h3>Most picked</h3><p class="muted">At the draft</p>${rankList(mp, "picked")}</div>
-    ${merged ? `<div class="card stat ${rkOpen.has("held") ? "open" : ""}"><h3>Most held now</h3><p class="muted">After merge swaps</p>${rankList(mh, "held")}</div>` : ""}
+    ${merged ? `<div class="card stat ${rkOpen.has("held") ? "open" : ""}"><h3>${seasonDone() ? "Most held at the end" : "Most held now"}</h3><p class="muted">After merge swaps</p>${rankList(mh, "held")}</div>` : ""}
     ${md.length ? `<div class="card stat ${rkOpen.has("dropped") ? "open" : ""}"><h3>Most dropped</h3><p class="muted">At the merge</p>${rankList(md, "dropped")}</div>` : ""}
     ${mu.length ? `<div class="card stat ${rkOpen.has("pickedup") ? "open" : ""}"><h3>Most picked up</h3><p class="muted">At the merge</p>${rankList(mu, "pickedup")}</div>` : ""}
   </div>`;
@@ -908,10 +912,10 @@ function raceBlock(){
     const missing = cats.filter(l => !got.includes(l));
     const detail = isOpen ? `<div class="race-detail">
         ${got.length ? `<div class="cats">${got.map(l => chip(l, c)).join("")}</div>` : '<div class="muted" style="font-size:12px">Nothing yet.</div>'}
-        ${missing.length ? `<h4>Still missing</h4><div class="cats">${missing.map(l => `<span class="cat missing" style="border-left:3px solid ${pillarColor(l)}">${esc(l)}</span>`).join("")}</div>` : ""}
+        ${missing.length ? `<h4>${seasonDone() ? "Never scored" : "Still missing"}</h4><div class="cats">${missing.map(l => `<span class="cat missing" style="border-left:3px solid ${pillarColor(l)}">${esc(l)}</span>`).join("")}</div>` : ""}
         ${negs.length ? `<h4>Penalties (don't count here)</h4><div class="cats">${negs.map(l => { const k = hitsOf(c, l); return `<span class="cat neg">${esc(l)} <b>${signed(D.pointsFor[l] * k)}</b>${k > 1 ? ` <small>(×${k})</small>` : ""}</span>`; }).join("")}</div>` : ""}
       </div>` : "";
-    const lead = top && got.length === top ? `<div class="race-lead">${leaders > 1 ? "Tied for the lead" : "Leading"} · +5 if it holds</div>` : "";
+    const lead = top && got.length === top && !seasonDone() ? `<div class="race-lead">${leaders > 1 ? "Tied for the lead" : "Leading"} · +5 if it holds</div>` : "";
     return `<li class="race-row ${c.out ? "out" : ""}" data-race="${esc(c.name)}" aria-expanded="${isOpen}">
       <span class="nm ${c.out ? "out-name" : ""}">${esc(c.name)}</span>
       <div class="race-bar" role="img" aria-label="${got.length} of ${N} categories">${cells}</div>
@@ -920,7 +924,7 @@ function raceBlock(){
   const used = [...new Set(cats.map(pillarOf))].sort();
   const legend = used.map(k => PILLARS[k] ? `<span><i style="background:${PILLARS[k][2]}"></i>${PILLARS[k][1]}</span>` : "").join("");
   return `<h2>Category race</h2>
-    <p class="muted" style="font-size:13px;margin:-2px 2px 8px">How many different categories each castaway has scored in, out of ${N}. Most at the end of the season gets +5. Tap anyone to see which ones.</p>
+    <p class="muted" style="font-size:13px;margin:-2px 2px 8px">How many different categories each castaway has scored in, out of ${N}. ${seasonDone() ? "Most categories wins +5." : "Most at the end of the season gets +5."} Tap anyone to see which ones.</p>
     <div class="card" style="overflow:hidden">${legend ? `<div class="legend" style="padding:12px 14px 4px">${legend}</div>` : ""}<ul class="race">${list}</ul></div>
     <p class="muted" style="font-size:12px;margin-top:8px">Penalties don't count, since they don't earn points.</p>`;
 }
@@ -1000,14 +1004,16 @@ function vEpisodes(){
   const awards = isFinale ? [
     { icon: "🏆", label: "Sole Survivor", v: bv("Bonus: winner"), who: [fin[0]] },
     { icon: "🔥", label: "Made final tribal", v: bv("Bonus: makes FTC"), who: fin.slice(1) },
-    { icon: "🎯", label: `Most categories hit <small class="note">(${maxCats} categories)</small>`, v: bv("Bonus: most categories"), who: maxCats ? D.castaways.filter(c => c.catsHit === maxCats).map(c => c.name) : [] }
+    { icon: "🎯", label: `Most categories hit <small class="note">(${maxCats} categories · tap to see them)</small>`, v: bv("Bonus: most categories"), race: true, who: maxCats ? D.castaways.filter(c => c.catsHit === maxCats).map(c => c.name) : [] }
   ].filter(a => a.v && a.who.length) : [];
   const ssk = n => D.tribes.filter(t => isSSNow(t, n)).length;
   const awardEv = awards.length ? `<div class="ev-sec">End-of-season bonuses</div>` + awards.map(a => `<div class="ev bonus"><div class="head"><span class="val pos">${signed(a.v)}</span><b>${a.icon} ${a.label}</b></div>
-      <div class="names">${a.who.map(n => `<span>${esc(n)}${ssk(n) ? ` <small class="ssx"><b class="ssn">+${ssValue()}</b> SSB · ${ssk(n)} tribe${ssk(n) === 1 ? "" : "s"}</small>` : ""}</span>`).join("")}</div></div>`).join("") + `<div class="ev-sec">The episode</div>` : "";
+      <div class="names">${a.who.map(n => { const ssb = ssk(n) ? ` <small class="ssx"><b class="ssn">+${ssValue()}</b> SSB · ${ssk(n)} tribe${ssk(n) === 1 ? "" : "s"}</small>` : "";
+        return a.race ? `<button class="racego" data-racego="${esc(n)}"><u>${esc(n)}</u>${ssb} ›</button>` : `<span>${esc(n)}${ssb}</span>`; }).join("")}</div></div>`).join("") + `<div class="ev-sec">The episode</div>` : "";
   const fv = finalVotes();
   const hero = isFinale ? `<div class="fin-hero"><div class="cup" aria-hidden="true">🏆</div><small>Sole Survivor</small><b>${esc(fin[0])}</b>
-      <span>${fv.length ? `Won ${fv.map(v => v || 0).join("–")} over ` : "Beat "}${esc(fin[1])} and ${esc(fin[2])} at final tribal</span></div>` : "";
+      <span>${fv.length ? `Won ${fv.map(v => v || 0).join("–")} over ` : "Beat "}${esc(fin[1])} and ${esc(fin[2])} at final tribal</span>
+      ${!voteEps(fin[0]).length && fv.length && fv.slice(1).every(v => !v) ? '<span class="perfect">Perfect game</span>' : ""}</div>` : "";
   const evs = hero + awardEv + outEv + mergeEv + ssEv + D.events.filter(e => e.ep === ep).sort((a, b) => torchLast(a) - torchLast(b)).map(e => `<div class="ev">
       <div class="head"><span class="val ${e.pts < 0 ? "negv" : "pos"}">${signed(e.pts)}</span><b>${esc(e.label)}${noteFor(e.label) ? ` <small class="note">${esc(noteFor(e.label))}</small>` : ""}</b></div>
       <div class="names">${tally(e.names).map(([n, k]) => `<span>${esc(n)}${k > 1 ? ` <b>×${k}</b>` : ""}</span>`).join("")}</div></div>`).join("");
@@ -1076,6 +1082,9 @@ document.addEventListener("click", e => {
   const el = sel => e.target.closest(sel);
   let x;
   if ((x = el("[data-go]"))) return go(x.dataset.go);
+  if ((x = el("[data-racego]"))){ const n = x.dataset.racego; go("castaways"); store.set("s51.raceopen", n); render();
+    const row = [...document.querySelectorAll(".race-row")].find(r => r.dataset.race === n);
+    if (row) row.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
   if ((x = el("nav.tabs button"))) return go(x.dataset.view);
   if ((x = el(".holders li, .st-item"))) return openTribe(x.dataset.leader);
   if ((x = el(".race-row")) && !el(".race-detail")) return toggleIn("s51.raceopen", x.dataset.race);
