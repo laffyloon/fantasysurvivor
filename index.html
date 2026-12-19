@@ -47,6 +47,20 @@ h1{font:800 26px/1.05 "Roboto Condensed",Roboto,sans-serif;letter-spacing:.3px;m
 .pot .p2{background:linear-gradient(160deg,#e3e8eb,#a8b2b8)}
 .pot .p3{background:linear-gradient(160deg,#dca47a,#b87333)}
 .pot b{display:block;font:700 17px "Roboto Condensed",Roboto,sans-serif}
+/* season over: the pot turns into a podium of the top three tribes (2nd, 1st, 3rd left to right) */
+.pod{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;align-items:end;margin-top:16px;max-width:520px}
+.pod-col{display:flex;flex-direction:column;min-width:0}
+.pod-who{background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 70%,#000) 0%,color-mix(in srgb,var(--tc) 30%,rgba(0,0,0,.45)) 100%);border-radius:10px 10px 0 0;border-top:4px solid color-mix(in srgb,var(--tc) 75%,#fff);padding:8px 8px 7px;text-align:center;min-width:0}
+.pod-who i{font-style:normal;font-size:20px;line-height:1;display:block}
+.pod-who b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font:700 13px/1.2 "Roboto Condensed",Roboto,sans-serif;color:#fff;overflow-wrap:anywhere}
+.pod-who span{display:block;font-size:11.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod-who em{display:block;margin-top:5px;font:800 20px/1 "Roboto Condensed",Roboto,sans-serif;font-style:normal}
+.pod-step{display:grid;place-items:center;border-radius:0 0 10px 10px;color:#2a2410;font:800 22px "Roboto Condensed",Roboto,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pod .r1 .pod-step{height:54px;background:linear-gradient(160deg,#f3d36b,#d4a017)}
+.pod .r2 .pod-step{height:38px;background:linear-gradient(160deg,#e3e8eb,#a8b2b8)}
+.pod .r3 .pod-step{height:26px;background:linear-gradient(160deg,#dca47a,#b87333)}
+.pod .r1 .pod-who em{font-size:24px;color:#ffd75e}
+.pod-pot{margin-top:8px;font-size:12px;opacity:.8}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav.tabs button{background:none;border:0;padding:13px 6px 11px;font:700 13px "Roboto Condensed",Roboto,sans-serif;letter-spacing:.2px;text-transform:uppercase;color:var(--ink-3);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
@@ -1008,6 +1022,15 @@ function header(){
   const through = D.latest ? `Scores through Episode ${D.latest}` : "Season starts soon";
   $("#sub").textContent = through + (D.merge < 99 ? ` · merged at Ep ${D.merge - 1}` : "");
   const p = D.pot;
+  const top = seasonDone() && D.latest ? [...D.tribes].sort((a, b) => b.total - a.total).filter(t => t.rank <= 3).slice(0, 3) : [];
+  if (top.length === 3){
+    const pay = [p.p1, p.p2, p.p3], medal = ["🥇", "🥈", "🥉"];
+    const col = t => `<div class="pod-col r${t.rank}" style="--tc:${t.color}"><div class="pod-who"><i aria-hidden="true">${medal[t.rank - 1]}</i><b>${esc(t.tribe)}</b><span>${esc(firstName(t.leader))} · ${t.total} pts</span>${pay[t.rank - 1] ? `<em>${esc(pay[t.rank - 1])}</em>` : ""}</div><div class="pod-step">${t.rank}</div></div>`;
+    $("#pot").className = "";
+    $("#pot").innerHTML = `<div class="pod" aria-label="Final standings">${[top[1], top[0], top[2]].map(col).join("")}</div>${p.total ? `<div class="pod-pot">Pot ${esc(p.total)} · final results</div>` : ""}`;
+    return;
+  }
+  $("#pot").className = "pot";
   $("#pot").innerHTML = p.total ? `<div class="p-total">Pot<b>${esc(p.total)}</b></div><div class="p1">🥇 1st<b>${esc(p.p1)}</b></div><div class="p2">🥈 2nd<b>${esc(p.p2)}</b></div><div class="p3">🥉 3rd<b>${esc(p.p3)}</b></div>` : "";
 }
 
