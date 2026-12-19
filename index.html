@@ -48,7 +48,10 @@ h1{font:800 26px/1.05 "Roboto Condensed",Roboto,sans-serif;letter-spacing:.3px;m
 .pot .p3{background:linear-gradient(160deg,#dca47a,#b87333)}
 .pot b{display:block;font:700 17px "Roboto Condensed",Roboto,sans-serif}
 /* season over: the pot turns into a podium of the top three tribes (2nd, 1st, 3rd left to right) */
-.pod{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;align-items:end;margin-top:16px;max-width:520px}
+.podrow{display:flex;gap:8px;align-items:flex-end;margin-top:16px;max-width:600px}
+.podrow .p-total{flex:none;border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.2;background:#afe313;color:#243000;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.podrow .p-total b{display:block;font:800 24px "Roboto Condensed",Roboto,sans-serif}
+.pod{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:6px;align-items:end}
 .pod-col{display:flex;flex-direction:column;min-width:0}
 .pod-who{background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 70%,#000) 0%,color-mix(in srgb,var(--tc) 30%,rgba(0,0,0,.45)) 100%);border-radius:10px 10px 0 0;border-top:4px solid color-mix(in srgb,var(--tc) 75%,#fff);padding:8px 8px 7px;text-align:center;min-width:0}
 .pod-who i{font-style:normal;font-size:20px;line-height:1;display:block}
@@ -60,7 +63,6 @@ h1{font:800 26px/1.05 "Roboto Condensed",Roboto,sans-serif;letter-spacing:.3px;m
 .pod .r2 .pod-step{height:38px;background:linear-gradient(160deg,#e3e8eb,#a8b2b8)}
 .pod .r3 .pod-step{height:26px;background:linear-gradient(160deg,#dca47a,#b87333)}
 .pod .r1 .pod-who em{font-size:24px;color:#ffd75e}
-.pod-pot{margin-top:8px;font-size:12px;opacity:.8}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav.tabs button{background:none;border:0;padding:13px 6px 11px;font:700 13px "Roboto Condensed",Roboto,sans-serif;letter-spacing:.2px;text-transform:uppercase;color:var(--ink-3);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
@@ -210,7 +212,7 @@ h2{font:800 15px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;l
 .jgrid b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jgrid span{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
 .jgrid li.left{opacity:.6}
-/* season over: the final three (Castaways) and the top three tribes (Standings) */
+/* season over: the final three (Castaways) */
 .fcard{--pc:var(--gold);margin-top:4px}
 .fwin{display:flex;align-items:center;gap:12px;margin:8px 0 10px}
 .fwin .cup{font-size:34px;line-height:1}
@@ -219,13 +221,6 @@ h2{font:800 15px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;l
 .fwin .perfect{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--ink);font:700 11.5px Roboto,sans-serif;letter-spacing:.3px;text-transform:uppercase}
 .frun{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--line);padding-top:8px}
 .frun div{min-width:0}.frun b{display:block;font-size:15px}.frun span{display:block;font-size:12px;color:var(--ink-3)}
-.podium{padding:12px 14px;margin-bottom:10px;border-top:4px solid var(--gold)}
-.podium h3{margin:0 0 8px;font:800 12px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-2)}
-.podium ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.podium li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;cursor:pointer}
-.podium .who{min-width:0}.podium .who b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.podium .who span{font-size:13px;color:var(--ink-2)}
-.podium .amt{text-align:right;font:800 18px "Roboto Condensed",Roboto,sans-serif}.podium .amt small{display:block;font:500 11.5px Roboto,sans-serif;color:var(--ink-3)}
 .h2sub{font:600 12px Roboto,sans-serif;letter-spacing:.3px;color:var(--ink-3);margin-left:6px;text-transform:none}
 .pillars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (min-width:640px){.pillars{grid-template-columns:repeat(4,1fr)}}
@@ -707,16 +702,7 @@ function vStandings(){
   return `<button class="findmine" data-go="tribe"><span>See your tribe</span><small>Your players, points and history</small><b>›</b></button>
     <input class="search" id="q" placeholder="Find a tribe, leader or castaway" value="${esc(raw)}" aria-label="Search tribes and castaways">
     ${hasSS || hasAdded ? `<div class="keyline">${hasSS ? '<span><i class="ss">★</i> Sole Survivor pick (points include their SS bonus)</span>' : ""}${hasAdded ? '<span class="rp added"><span>Added at merge</span></span>' : ""}</div>` : ""}
-    ${podium(sorted)}<div class="card"><ul class="st-list">${items || '<li class="state">No matches</li>'}</ul></div>`;
-}
-// season over: the top three tribes and their leaders, with what each place pays
-function podium(sorted){
-  if (!seasonDone() || !D.latest) return "";
-  const top = sorted.filter(t => t.rank <= 3), pay = [D.pot.p1, D.pot.p2, D.pot.p3];
-  return `<div class="card podium"><h3>Final standings</h3><ol>${top.map(t => `<li data-leader="${esc(t.leader)}">
-    <span class="medal m${t.rank}">${t.rank}</span>
-    <div class="who"><b>${esc(t.tribe)}</b><span>${esc(t.leader)}</span></div>
-    <div class="amt">${t.total}${pay[t.rank - 1] ? `<small>wins ${esc(pay[t.rank - 1])}</small>` : ""}</div></li>`).join("")}</ol></div>`;
+    <div class="card"><ul class="st-list">${items || '<li class="state">No matches</li>'}</ul></div>`;
 }
 
 function vTribe(){
@@ -1025,9 +1011,9 @@ function header(){
   const top = seasonDone() && D.latest ? [...D.tribes].sort((a, b) => b.total - a.total).filter(t => t.rank <= 3).slice(0, 3) : [];
   if (top.length === 3){
     const pay = [p.p1, p.p2, p.p3], medal = ["🥇", "🥈", "🥉"];
-    const col = t => `<div class="pod-col r${t.rank}" style="--tc:${t.color}"><div class="pod-who"><i aria-hidden="true">${medal[t.rank - 1]}</i><b>${esc(t.tribe)}</b><span>${esc(firstName(t.leader))} · ${t.total} pts</span>${pay[t.rank - 1] ? `<em>${esc(pay[t.rank - 1])}</em>` : ""}</div><div class="pod-step">${t.rank}</div></div>`;
+    const col = t => `<div class="pod-col r${t.rank}" style="--tc:${t.color}"><div class="pod-who"><i aria-hidden="true">${medal[t.rank - 1]}</i><b>${esc(t.tribe)}</b><span>${esc(firstName(t.leader))}</span><span>${t.total} pts</span>${pay[t.rank - 1] ? `<em>${esc(pay[t.rank - 1])}</em>` : ""}</div><div class="pod-step">${t.rank}</div></div>`;
     $("#pot").className = "";
-    $("#pot").innerHTML = `<div class="pod" aria-label="Final standings">${[top[1], top[0], top[2]].map(col).join("")}</div>${p.total ? `<div class="pod-pot">Pot ${esc(p.total)} · final results</div>` : ""}`;
+    $("#pot").innerHTML = `<div class="podrow">${p.total ? `<div class="p-total">Pot<b>${esc(p.total)}</b></div>` : ""}<div class="pod" aria-label="Final standings">${[top[1], top[0], top[2]].map(col).join("")}</div></div>`;
     return;
   }
   $("#pot").className = "pot";
@@ -1064,7 +1050,7 @@ document.addEventListener("click", e => {
   let x;
   if ((x = el("[data-go]"))) return go(x.dataset.go);
   if ((x = el("nav.tabs button"))) return go(x.dataset.view);
-  if ((x = el(".holders li, .st-item, .podium li"))) return openTribe(x.dataset.leader);
+  if ((x = el(".holders li, .st-item"))) return openTribe(x.dataset.leader);
   if ((x = el(".race-row")) && !el(".race-detail")) return toggleIn("s51.raceopen", x.dataset.race);
   if ((x = el(".rk-more"))) return toggleIn("s51.rkopen", x.dataset.rk);
   if ((x = el("th[data-sort]"))){ store.set("s51.csort", x.dataset.sort); return render(); }
