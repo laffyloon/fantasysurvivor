@@ -448,6 +448,11 @@ function model(st, lg, tb, cp){
     // quitters get their own label: out in the same episode they're listed under "Voluntarily quits the game"
     c.quit = !!hit && events.some(ev => ev.ep === hit.ep && /quits the game/i.test(ev.label) && ev.names.some(n => nameKey(n) === key));
   });
+  // finale: once the season is complete, anyone still in who isn't one of the final three went out in the
+  // last torch episode (e.g. lost fire-making after surviving the vote, so they're still listed for that torch)
+  const ftc = ["Winner", "FTC finalist 2", "FTC finalist 3"].map(k => nameKey(settings[k] || "")).filter(Boolean);
+  if (/^true$/i.test(settings["Season complete?"] || "") && ftc.length === 3 && torch.length)
+    castaways.forEach(c => { if (!c.out && !ftc.includes(nameKey(c.name))) c.out = torch[torch.length - 1].ep; });
 
   // tribes
   const th = tb[0];
