@@ -52,17 +52,21 @@ h1{font:800 26px/1.05 "Roboto Condensed",Roboto,sans-serif;letter-spacing:.3px;m
 .podrow .p-total{flex:none;border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.2;background:#afe313;color:#243000;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .podrow .p-total b{display:block;font:800 24px "Roboto Condensed",Roboto,sans-serif}
 .hof{margin:18px 0 4px}
+.hof.first{margin:0 0 14px}
 .hof h3{margin:0 0 8px;text-align:center;font:800 15px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.4px;color:#b07d00}
 @media (prefers-color-scheme: dark){.hof h3{color:#e0a400}}
 .hof .card{overflow:hidden}
 .hof table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;text-align:center}
-.hof th,.hof td{padding:8px 8px;line-height:1.25;overflow-wrap:anywhere;border-left:1px solid rgba(255,255,255,.35)}
-.hof th:first-child,.hof td:first-child{width:19%;border-left:0}
-.hof tbody tr{border-top:1px solid rgba(255,255,255,.35)}
-.hof th{background:#5b85d1;color:#fff;font:700 12px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.5px}
-.hof td{color:rgba(0,0,0,.78);font-weight:500}
+.hof th,.hof td{padding:8px 8px;line-height:1.25;overflow-wrap:anywhere}
+.hof th:first-child,.hof td:first-child{width:19%}
+.hof tbody tr{border-top:1px solid var(--line)}
+/* each season keeps its email color, softened into the card: a tint plus a solid stripe on the left */
+.hof tbody tr[style]{background:color-mix(in srgb,var(--rc) 22%,var(--surface))}
+.hof tbody tr[style] td:first-child{box-shadow:inset 5px 0 0 var(--rc)}
+.hof th{background:color-mix(in srgb,#5b85d1 18%,var(--surface));color:var(--ink-2);font:700 11.5px "Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.hof td{color:var(--ink);font-weight:500}
 .hof td:first-child{font:800 15px "Roboto Condensed",Roboto,sans-serif}
-.hof tr.next td{background:#1c1c1c;color:#fff;font-style:italic;font-weight:400}
+.hof tr.next td{background:var(--surface-2);color:var(--ink-3);font-style:italic;font-weight:400}
 .hof tr.next td:first-child{font-style:normal}
 .pod{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:6px;align-items:end}
 .pod-col{display:flex;flex-direction:column;min-width:0}
@@ -724,19 +728,20 @@ function vStandings(){
       <div class="st-roster">${players}</div>
     </li>`;
   }).join("");
-  return `<button class="findmine" data-go="tribe"><span>See your tribe</span><small>Your players, points and history</small><b>›</b></button>
+  const done = seasonDone();
+  return `${done ? hallOfFame(true) : ""}<button class="findmine" data-go="tribe"><span>See your tribe</span><small>Your players, points and history</small><b>›</b></button>
     <input class="search" id="q" placeholder="Find a tribe, leader or castaway" value="${esc(raw)}" aria-label="Search tribes and castaways">
     ${hasSS || hasAdded ? `<div class="keyline">${hasSS ? '<span><i class="ss">★</i> Sole Survivor pick (points include their SS bonus)</span>' : ""}${hasAdded ? '<span class="rp added"><span>Added at merge</span></span>' : ""}</div>` : ""}
-    <div class="card"><ul class="st-list">${items || '<li class="state">No matches</li>'}</ul></div>${hallOfFame()}`;
+    <div class="card"><ul class="st-list">${items || '<li class="state">No matches</li>'}</ul></div>${done ? "" : hallOfFame()}`;
 }
 // past league winners, oldest first (same look as the hall of fame in the league emails), then the next season left open
 const HALL = [[46, "Katie Hynes", "Yabaki Ni Drekoni", "#6b4fa0"], [47, "Jordan Skidmore", "Frisky Business", "#6fcbe6"], [48, "Suzie Johnson", "Cibi", "#e3813a"],
   [49, "Frankie Carrera", "Warrior Princesses", "#e2588b"], [50, "Evan Steadman", "Song of Kyle’s Achilles", "#c97fa5"], [51, "Antonio Gonzalez", "Please don’t be last place…again", "#999999"]];
-function hallOfFame(){
+function hallOfFame(first){
   const next = HALL[HALL.length - 1][0] + 1;
-  return `<div class="hof"><h3>🥇 Legendary Leader Hall of Fame 🥇</h3><div class="card"><table>
+  return `<div class="hof${first ? " first" : ""}"><h3>🥇 Legendary Leader Hall of Fame 🥇</h3><div class="card"><table>
     <thead><tr><th>Season</th><th>Leader</th><th>Tribe</th></tr></thead>
-    <tbody>${HALL.map(([s, l, t, c]) => `<tr style="background:${c}"><td>${s}</td><td>${esc(l)}</td><td title="${esc(t)}">${esc(t)}</td></tr>`).join("")}
+    <tbody>${HALL.map(([s, l, t, c]) => `<tr style="--rc:${c}"><td>${s}</td><td>${esc(l)}</td><td title="${esc(t)}">${esc(t)}</td></tr>`).join("")}
     <tr class="next"><td>${next}</td><td>This could</td><td>be you!</td></tr></tbody></table></div></div>`;
 }
 
